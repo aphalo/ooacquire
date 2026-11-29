@@ -4,7 +4,7 @@ editor_options:
     wrap: 72
 ---
 
-# ooacquire 0.5.7 (2026-10-xx)
+# ooacquire 0.5.7 (2026-11-xx)
 
 - Revise `irrad_summary_table()` by removing `summary.type` `"PAR"`, adding
 `"plant-pbio"` and enhancing `"VIS"` and `"total"`. `irrad_summary_table()` is
