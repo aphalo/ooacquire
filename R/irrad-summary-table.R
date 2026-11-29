@@ -142,7 +142,7 @@ irrad_summary_table <-
                                photobiologyPlants::PQ_redox_state(mspct),
                                by = "spct.idx")
           } else {
-            message("Skipping summaries from 'photobiologyPlants' >= 0.6.3 ",
+            message("Skipping '-pbio' summaries requiring 'photobiologyPlants' >= 0.6.3 ",
                     "as current version is ",
                     utils::packageVersion("photobiologyPlants"))
           }
