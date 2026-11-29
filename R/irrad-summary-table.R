@@ -122,24 +122,30 @@ irrad_summary_table <-
         summary.tb <-
           dplyr::full_join(summary.tb, vis_ratios.tb, by = "spct.idx")
         if (grepl("-pbio$", summary.type)) {
-          summary.tb <-
-            dplyr::full_join(summary.tb,
-                             photobiologyPlants::Pfr_Ptot(mspct),
-                             by = "spct.idx")
-          summary.tb <-
-            dplyr::full_join(summary.tb,
-                             photobiologyPlants::Phy_photoconversion(mspct, target = NULL),
-                             by = "spct.idx") |>
-            dplyr::rename(nu_Qreal = "nu")
-          summary.tb <-
-            dplyr::full_join(summary.tb,
-                             photobiologyPlants::Phy_photoconversion(mspct, target = 100e-6),
-                             by = "spct.idx") |>
-            dplyr::rename(nu_Q100 = "nu")
-          summary.tb <-
-            dplyr::full_join(summary.tb,
-                             photobiologyPlants::PQ_redox_state(mspct),
-                             by = "spct.idx")
+          if (utils::packageVersion("photobiologyPlants") >= "0.6.2.9001") {
+            summary.tb <-
+              dplyr::full_join(summary.tb,
+                               photobiologyPlants::Pfr_Ptot(mspct),
+                               by = "spct.idx")
+            summary.tb <-
+              dplyr::full_join(summary.tb,
+                               photobiologyPlants::Phy_photoconversion(mspct, target = NULL),
+                               by = "spct.idx") |>
+              dplyr::rename(nu_Qreal = "nu")
+            summary.tb <-
+              dplyr::full_join(summary.tb,
+                               photobiologyPlants::Phy_photoconversion(mspct, target = 100e-6),
+                               by = "spct.idx") |>
+              dplyr::rename(nu_Q100 = "nu")
+            summary.tb <-
+              dplyr::full_join(summary.tb,
+                               photobiologyPlants::PQ_redox_state(mspct),
+                               by = "spct.idx")
+          } else {
+            message("Skipping summaries from 'photobiologyPlants' >= 0.6.3 ",
+                    "as current version is ",
+                    utils::packageVersion("photobiologyPlants"))
+          }
         }
 
     } else if (summary.type == "VIS") {

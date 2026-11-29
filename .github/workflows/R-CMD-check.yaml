@@ -5,7 +5,9 @@
 # Imports, and LinkingTo dependencies. Notably, Suggests dependencies are never
 # installed, with the exception of testthat, knitr, and rmarkdown. The cache is
 # never used to avoid accidentally restoring a cache containing a suggested
-# dependency.
+# dependency. This is done, because suggested package 'rOmniDriver' has system
+# dependencies that cannot be fulfiled by a GitHub action.
+#
 on:
   push:
     branches: [main, master]
