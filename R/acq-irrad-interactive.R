@@ -1357,15 +1357,22 @@ acq_irrad_interactive <-
                     print("Answer not recognized. Please try again...")
                   }
                 }
-                summary.tb <-
-                  irrad_summary_table(mspct = collection.mspct,
-                                      summary.type = summary.type,
-                                      attr2tb = ifelse(grepl("-attr", interface.mode),
-                                                       c("when.measured", "what.measured", "comment"),
-                                                       "when.measured"))
-
-                # save summary table to file on disk
-                if (!is.null(summary.tb) && is.data.frame(summary.tb)) {
+                try( # avoid crash on failure to ensure saving of collection
+                  summary.tb <-
+                    irrad_summary_table(mspct = collection.mspct,
+                                        summary.type = summary.type,
+                                        attr2tb = ifelse(grepl("-attr", interface.mode),
+                                                         c("when.measured", "what.measured", "comment"),
+                                                         "when.measured")),
+                  silent = TRUE
+                )
+                if (class(summary.tb)[1] == "try-error") {
+                  warning("Computation of summary table failed with error:\n",
+                          as.character(summary.tb))
+                } else if (is.null(summary.tb) || !is.data.frame(summary.tb)) {
+                  message("Computation of summaries failed unexpectedly!")
+                } else {
+                  # save summary table to file on disk
                   readr::write_delim(
                     summary.tb,
                     file =  paste(collection.name, "csv", sep = "."),
@@ -1376,8 +1383,6 @@ acq_irrad_interactive <-
                   assign(summary.collection.name, summary.tb)
                   collection.objects <-
                     c(collection.objects, summary.collection.name)
-                } else {
-                  message("Computation of summaries failed!")
                 }
               }
             }
