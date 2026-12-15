@@ -8,7 +8,7 @@ load("data-raw/calibrations-HR600768/HR600768.descriptor.Rda")
 read_oo_caldata("./data-raw/calibrations-HR600768/HR600768_cus_20250507.IRRADCAL",
                 descriptor = descriptor,
                 verbose = TRUE) |>
-  oo_calib2irrad_mult() -> cal.spct
+  oo_calib2irrad_mult(diff.type = "D7-H-SMA") -> cal.spct
 
 class_spct(cal.spct)
 names(cal.spct)
