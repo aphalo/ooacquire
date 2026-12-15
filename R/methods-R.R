@@ -34,10 +34,15 @@ new_correction_method <- function(descriptor,
                                   flt.Tfr = NA_real_) {
   ## Configuration is not known
   # We find the dark pixels from the descriptor
-  inst.dark.pixs <- 1:descriptor[["num.dark.pixs"]]
+  if (descriptor[["num.dark.pixs"]] >= 1) {
+    inst.dark.pixs <- 1:descriptor[["num.dark.pixs"]]
+    wl.range <- range(descriptor[["wavelengths"]][-inst.dark.pixs])
+  } else {
+    inst.dark.pixs <- NA_integer_
+    wl.range <- range(descriptor[["wavelengths"]])
+  }
 
   # We need to validate the inputs (dark pixels are not usable)
-  wl.range <- range(descriptor[["wavelengths"]][-inst.dark.pixs])
   if (is.null(wl.range) || anyNA(wl.range)) {
     stop("No wavelength calibration available!")
   }

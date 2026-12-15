@@ -24,7 +24,7 @@ raw2corr_cps(x, ref.pixs.range, ...)
 \arguments{
 \item{x}{raw_spct object.}
 
-\item{ref.pixs.range}{integer vector of length 2.}
+\item{ref.pixs.range}{integer vector of length 2, if \code{NA} skip scaling.}
 
 \item{...}{passed to \code{photobiology::despike}.}
 

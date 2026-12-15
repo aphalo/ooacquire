@@ -8,7 +8,7 @@
 #' splice the different spectra.
 #'
 #' @param x raw_spct object.
-#' @param ref.pixs.range integer vector of length 2.
+#' @param ref.pixs.range integer vector of length 2, if \code{NA} skip scaling.
 #' @param despike logical flag, if TRUE despiking will be attempted.
 #' @param hdr.tolerance numeric Passed as tolerance argument to merge_cps().
 #' @param ... passed to \code{photobiology::despike}.
@@ -55,7 +55,7 @@ raw2corr_cps.raw_spct <-
     x <- linearize_counts(x)
     # remove dark signal
     # using selected pixels of the detector array
-    if (length(ref.pixs.range) >= 2) {
+    if (!anyNA(ref.pixs.range) && length(ref.pixs.range) >= 2) {
       ref.wls.range <- unlist(x[range(ref.pixs.range), "w.length"])
       x <- fshift(x, range = ref.wls.range)
     }
