@@ -4,7 +4,7 @@ editor_options:
     wrap: 72
 ---
 
-# ooacquire 0.5.7 (2026-11-xx)
+# ooacquire 0.5.7 (2026-12-xx)
 
 - Revise `irrad_summary_table()` by removing `summary.type` `"PAR"`, adding
 `"plant-pbio"` and enhancing `"VIS"` and `"total"`. `irrad_summary_table()` is
@@ -18,6 +18,8 @@ series.
 - Enhance interactive user interface for entry of time series settings.
 - Add methods `MAYP11278_none.mthd` and `MAYP112785_none.mthd` with no stray
 light correction.
+- Support spectrometers with no dark pixels in the sensor array, or unknown dark
+pixels.
 - Fix bug: is `tune_acq_settings()` fails to converge towards integration
 times near the shortest allowed by the instrument, and enhance massages and
 warning texts.
