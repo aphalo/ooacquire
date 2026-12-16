@@ -16,11 +16,11 @@ cat(comment(cal.spct))
 getWhenMeasured(cal.spct)
 getWhatMeasured(cal.spct)
 
-autoplot(cal.spct,
-     annotations = c("+", "boundaries", "title:what:when"))
-
-autoplot(cal.spct,
-     annotations = c("+", "boundaries", "title:what:when"),
-     range = c(NA, NA), norm = 520)
+# autoplot(cal.spct,
+#      annotations = c("+", "boundaries", "title:what:when"))
+#
+# autoplot(cal.spct,
+#      annotations = c("+", "boundaries", "title:what:when"),
+#      range = c(NA, NA), norm = 520)
 
 save(cal.spct, file = "./data-raw/calibrations-HR600768/HR600768_2025-05-07_cal.rda")

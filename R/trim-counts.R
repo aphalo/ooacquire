@@ -230,6 +230,7 @@ bleed_nas <- function(x, n = 10) {
     }
     for (j in rle.idx) {
       window.bleed <- (vec.idx[j - 1] - n + 1):(vec.idx[j] + n)
+      window.bleed <- window.bleed[window.bleed >= 1 & window.bleed <= nrow(x)]
       x[window.bleed, i] <- NA
     }
   }

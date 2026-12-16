@@ -4,7 +4,8 @@ library(photobiology)
 library(rOmniDriver)
 library(ooacquire)
 
-readRDS("data-raw/calibrations-HR600768/d7-h-2025.rds")
+D7_cosine.ls <-
+  readRDS("data-raw/calibrations-HR600768/d7-h-2025.rds")
 
 w <- init_api()
 get_api_version(w)

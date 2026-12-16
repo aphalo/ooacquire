@@ -31,7 +31,7 @@ HR600768_simple.mthd <- list(
   flt.dark.wl = c(204.6, 219.1),
   flt.ref.wl = c(368.3, 388.3),
   flt.Tfr = 1,
-  inst.dark.pixs = 2:4,
+  inst.dark.pixs = NA,
   tail.coeffs = c(NA_real_, NA_real_),
   worker.fun = NULL,
   trim = 0.05
@@ -48,7 +48,7 @@ HR600768_none.mthd <- list(
   flt.dark.wl = c(204.6, 219.1),
   flt.ref.wl = c(NA_real_, NA_real_),
   flt.Tfr = 1,
-  inst.dark.pixs = 2:4,
+  inst.dark.pixs = NA,
   tail.coeffs = c(NA_real_, NA_real_),
   worker.fun = NULL,
   trim = 0.05

@@ -155,7 +155,7 @@ s_fraction_corrected.raw_mspct <- function(x,
     worker.fun <- correction.method[["worker.fun"]]
   }
 
-  stopifnot(is.function(worker.fun))
+  stopifnot(is.null(worker.fun) || is.function(worker.fun))
 
   corrected_smp.spct <-
     ooacquire::uvb_corrections(x = x[smp.names],

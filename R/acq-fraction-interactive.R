@@ -343,6 +343,8 @@ acq_fraction_interactive <-
             which_descriptor(descriptors = ooacquire::FLMS00440_descriptors),
           FLMS00416 =
             which_descriptor(descriptors = ooacquire::FLMS00416_descriptors),
+          HR600768 =
+            which_descriptor(descriptors = ooacquire::HR600768_descriptors),
           JAZA3098 =
             {
               if (ch.index == 0L) {
@@ -368,6 +370,7 @@ acq_fraction_interactive <-
                FLMS00673 = ooacquire::FLMS00673_none.mthd,
                FLMS00440 = ooacquire::FLMS00440_none.mthd,
                FLMS00416 = ooacquire::FLMS00416_none.mthd,
+               HR600768 = ooacquire::HR600768_simple.mthd,
                JAZA3098 =
                {
                  if (ch.index == 0L) {
@@ -405,6 +408,8 @@ acq_fraction_interactive <-
     if (!grepl("^series", interface.mode)) {
       acq.overhead <- NA_real_ # safeguard as it should not be used
     } else if (grepl("^MAY", serial_no)) {
+      acq.overhead <- 1e-3 # 1 ms
+    } else if (grepl("^HR6", serial_no)) {
       acq.overhead <- 1e-3 # 1 ms
     } else if (grepl("^FLM", serial_no)) {
       acq.overhead <- 1e-3 # 1 ms

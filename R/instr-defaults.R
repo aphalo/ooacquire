@@ -93,6 +93,9 @@ default_descriptor <-
                FLMS00416 =
                  which_descriptor(date = date,
                                   descriptors = ooacquire::FLMS00416_descriptors),
+               HR600768 =
+                 which_descriptor(date = date,
+                                  descriptors = ooacquire::HR600768_descriptors),
                {
                  list()
                  warning("No instrument descriptor found in 'ooacquire' for ",
@@ -123,6 +126,7 @@ default_method <-
                FLMS00673 = ooacquire::FLMS00673_none.mthd,
                FLMS00440 = ooacquire::FLMS00440_none.mthd,
                FLMS00416 = ooacquire::FLMS00416_none.mthd,
+               HR600768 = ooacquire::HR600768_simple.mthd,
                {
                  if (is.null(descriptor) || anyNA(descriptor)) {
                    stop("No correction method found! Please pass an argument to 'descriptor' to create one.")

@@ -76,6 +76,7 @@ Other objects containing instrument-specific data:
 \code{\link{FLMS00440_descriptors}},
 \code{\link{FLMS00673_descriptors}},
 \code{\link{FLMS04133_descriptors}},
+\code{\link{HR600768_descriptors}},
 \code{\link{MAYP112785_descriptors}},
 \code{\link{MAYP11278_descriptors}},
 \code{\link{MAYP114590_descriptors}}
