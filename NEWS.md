@@ -6,7 +6,8 @@ editor_options:
 
 # ooacquire 0.6.0 (2026-12-xx)
 
-- Add support for an HR6 spectrometer.
+- Add support for an HR6 spectrometer. Still using OmniDriver. *Buffered fast
+acquisition of time series of spectra not yet tested with this spectrometer.*
 - Revise `irrad_summary_table()` by removing `summary.type` `"PAR"`, adding
 `"plant-pbio"` and enhancing `"VIS"` and `"total"`. `irrad_summary_table()` is
 called from `acq_irrad_interactive()` to generate the table of summaries.
