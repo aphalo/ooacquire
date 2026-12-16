@@ -1,0 +1,3 @@
+## Calibration dates
+inst.sn, name, calib.date, start.date, end.date, coeffs.file, diffuser.file
+HR600768, cal_2025_05_07, 2025-05-07, 2025-05-07, 2027-05-07, HR600768_2025-05-07_cal.rda,  d7-h-2025.rds

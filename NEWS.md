@@ -4,8 +4,9 @@ editor_options:
     wrap: 72
 ---
 
-# ooacquire 0.5.7 (2026-12-xx)
+# ooacquire 0.6.0 (2026-12-xx)
 
+- Add support for an HR6 spectrometer.
 - Revise `irrad_summary_table()` by removing `summary.type` `"PAR"`, adding
 `"plant-pbio"` and enhancing `"VIS"` and `"total"`. `irrad_summary_table()` is
 called from `acq_irrad_interactive()` to generate the table of summaries.

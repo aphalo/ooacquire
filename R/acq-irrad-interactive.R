@@ -540,6 +540,8 @@ acq_irrad_interactive <-
                                   "ld", available.protocols[1]),
                FLMS00416 = ifelse("ld" %in% available.protocols,
                                   "ld", available.protocols[1]),
+               HR600768 = ifelse("ld" %in% available.protocols,
+                                 "ld", available.protocols[1]),
                ifelse("ld" %in% available.protocols,
                       "ld", available.protocols[1])
         )
@@ -552,6 +554,8 @@ acq_irrad_interactive <-
     } else if (grepl("^MAY", serial_no)) {
       acq.overhead <- 1e-3 # 1 ms
     } else if (grepl("^FLM", serial_no)) {
+      acq.overhead <- 1e-3 # 1 ms
+    } else if (grepl("^HR6", serial_no)) {
       acq.overhead <- 1e-3 # 1 ms
     } else if (grepl("^USB", serial_no)) {
       acq.overhead <- 0.1 # 100 ms slow

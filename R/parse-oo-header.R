@@ -155,10 +155,12 @@ set_oo_ssdata_descriptor <- function(x,
 
   if (action != "keep") {
     lines <- stringr::str_split(file.header, "\n")[[1]]
-    idx <- which(stringr::str_detect(lines, "Spectrometers: |Spectrometer: "))[1]
-    spectrometer.sn <- sub("Spectrometers: |Spectrometer: ", "", lines[idx], fixed = FALSE)
+    idx <- which(stringr::str_detect(lines, "Spectrometers: |Spectrometer: |Spectrometer\t"))[1]
+    spectrometer.sn <- sub("Spectrometers: |Spectrometer: |Spectrometer\t", "", lines[idx], fixed = FALSE)
     if (grepl("MAYP", spectrometer.sn)) {
       spectrometer.name <- "MayaPro2000"
+    } else if (grepl("^HR6", spectrometer.sn)) {
+      spectrometer.name <- "HR6"
     } else {
       spectrometer.name <- NA_character_
     }
