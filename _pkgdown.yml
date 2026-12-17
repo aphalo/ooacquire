@@ -133,16 +133,17 @@ reference:
   - subtitle: Spectrometers
     desc: Instrument calibration data and instrument-specific functions.
     contents:
+    - FLMS00416_descriptors
+    - FLMS00440_descriptors
+    - FLMS00673_descriptors
+    - FLMS04133_descriptors
+    - HR600768_descriptors
+    - JAZA3098_descriptors
     - MAYP11278_descriptors
     - MAYP11278_tail_correction
     - MAYP112785_descriptors
     - MAYP112785_tail_correction
     - MAYP114590_descriptors
-    - JAZA3098_descriptors
-    - FLMS00416_descriptors
-    - FLMS00440_descriptors
-    - FLMS00673_descriptors
-    - FLMS04133_descriptors
 
   - subtitle: Example R scripts
     desc: Scripts that illustrate the use of 'ooacquire' to acquire spectral data in different situations.
