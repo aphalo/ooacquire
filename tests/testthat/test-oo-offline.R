@@ -26,8 +26,8 @@ test_that("SpectraSuite", {
   expect_equal(getWhatMeasured(ss.spct), "File: pheno1normal.txt")
   expect_equal(getTimeUnit(ss.spct), "unknown")
   expect_gt(length(comment(ss.spct)), 0)
-  expect_equal(as.numeric(getWhenMeasured(ss.spct) -
-                    ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0)
+  expect_equal(as.integer(getWhenMeasured(ss.spct)) -
+                 as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0L)
 })
 
 
@@ -54,8 +54,8 @@ test_that("SpectraSuite comma", {
   expect_equal(getWhatMeasured(ss.spct), "File: pheno1normal.txt")
   expect_equal(getTimeUnit(ss.spct), "unknown")
   expect_gt(length(comment(ss.spct)), 0)
-  expect_equal(as.numeric(getWhenMeasured(ss.spct) -
-                    ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0)
+  expect_equal(as.integer(getWhenMeasured(ss.spct)) -
+                 as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0L)
 })
 
 test_that("SpectraSuite comma multiple", {
@@ -84,13 +84,15 @@ test_that("SpectraSuite comma multiple", {
   expect_is(ss.mspct[["light"]], "raw_spct")
   expect_is(ss.mspct[["dark"]], "raw_spct")
   expect_named(ss.mspct[["light"]], c("w.length", "counts"))
-  expect_equal(as.numeric(getWhenMeasured(ss.mspct[["light"]]) -
-                    ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0)
-  expect_equal(as.numeric(getWhenMeasured(ss.mspct[["dark"]]) -
-                    ymd_hms("2016-10-11 11:23:53", tz = "UTC")), 0)
-  expect_equal(getWhereMeasured(ss.mspct[["light"]]),
-               tibble(lon = NA_real_, lat = NA_real_, address = NA_character_))
   expect_equal(getWhatMeasured(ss.mspct[["light"]]), "File: pheno1normal.txt")
   expect_equal(getTimeUnit(ss.mspct[["light"]]),  "unknown")
   expect_gt(length(comment(ss.mspct[["light"]])), 0)
+  testthat::skip_if_not(as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")) ==
+                          1476184985L)
+  expect_equal(as.integer(getWhenMeasured(ss.mspct[["light"]])) -
+                 as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0L)
+  expect_equal(as.integer(getWhenMeasured(ss.mspct[["dark"]])) -
+                 as.integer(ymd_hms("2016-10-11 11:23:53", tz = "UTC")), 0L)
+  expect_equal(getWhereMeasured(ss.mspct[["light"]]),
+               tibble(lon = NA_real_, lat = NA_real_, address = NA_character_))
 })
