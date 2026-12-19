@@ -3,7 +3,7 @@ library(readr)
 library(ooacquire)
 library(lubridate)
 
-my.locale <- locale(decimal_mark = ",", tz = "EET")
+my.locale <- locale(decimal_mark = ",", tz = "Europe/Helsinki")
 
 old.wd <- setwd("data-raw/maya")
 test.spct <- read_oo_ssdata(file = "cal2016b01.txt", locale = my.locale)
@@ -50,12 +50,12 @@ cat(comment(test.spct))
 
 my.file <- "vk_open_b_dark.txt"
 
-my.locale <- locale(decimal_mark = ".", tz = "EET")
+my.locale <- locale(decimal_mark = ".", tz = "Europe/Helsinki")
 
 test.spct <- read_oo_pidata(file = my.file, locale = my.locale)
 getWhenMeasured(test.spct)
 
-test.spct <- read_oo_pidata(file = my.file, locale = my.locale, date = lubridate::ymd_hm("2016-01-01 10:30", tz = "EET"))
+test.spct <- read_oo_pidata(file = my.file, locale = my.locale, date = lubridate::ymd_hm("2016-01-01 10:30", tz = "Europe/Helsinki"))
 getWhenMeasured(test.spct)
 
 test.spct <- read_oo_pidata(file = my.file, locale = my.locale, date = NA)

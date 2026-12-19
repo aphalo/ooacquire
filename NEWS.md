@@ -22,6 +22,7 @@ series.
 light correction.
 - Support spectrometers with no dark pixels in the sensor array, or unknown dark
 pixels.
+- Fix bug: Use `"Europe/Helsinki"` as time zone instead of old-style `"EET"`.
 - Fix bug: is `tune_acq_settings()` fails to converge towards integration
 times near the shortest allowed by the instrument, and enhance massages and
 warning texts.

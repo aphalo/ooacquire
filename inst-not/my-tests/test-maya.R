@@ -3,7 +3,7 @@ library(readr)
 library(ooacquire)
 library(polynom)
 
-my.locale <- locale(decimal_mark = ",", tz = "EET")
+my.locale <- locale(decimal_mark = ",", tz = "Europe/Helsinki")
 
 old.wd <- setwd("data-raw/maya")
 test.spct <- read_oo_ssdata(file = "cal2016b01.txt", locale = my.locale)

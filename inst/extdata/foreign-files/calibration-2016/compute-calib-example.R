@@ -7,7 +7,7 @@ library(ooacquire)
 setwd(system.file("extdata/calibration-2016", package = "ooacquire"))
 
 # locale where files were saved
-my.locale <- readr::locale("en", decimal_mark = ",", tz = "EET")
+my.locale <- readr::locale("en", decimal_mark = ",", tz = "Europe/Helsinki")
 
 my.descriptor <- which_descriptor()
 # my.descriptor <- set_descriptor_slit_fun(which_descriptor())

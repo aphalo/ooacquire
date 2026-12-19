@@ -8,7 +8,7 @@ library(tibble)
 test_that("SpectraSuite", {
 
   ss.spct <- read_oo_ssdata(file = "data-test/pheno1normal.txt",
-                            tz = "EET")
+                            tz = "Europe/Helsinki")
 
   expect_equal(nrow(ss.spct), 2068)
   expect_equal(ncol(ss.spct), 2)
@@ -33,7 +33,7 @@ test_that("SpectraSuite", {
 
 test_that("SpectraSuite comma", {
 
-  my.locale <- readr::locale("en", decimal_mark = ",", tz = "EET")
+  my.locale <- readr::locale("en", decimal_mark = ",", tz = "Europe/Helsinki")
 
   ss.spct <- read_oo_ssdata(file = "data-test/pheno1normal.txt",
                             locale = my.locale)
@@ -60,7 +60,7 @@ test_that("SpectraSuite comma", {
 
 test_that("SpectraSuite comma multiple", {
 
-  my.locale <- readr::locale("en", decimal_mark = ",", tz = "EET")
+  my.locale <- readr::locale("en", decimal_mark = ",", tz = "Europe/Helsinki")
 
   ss.mspct <- read_files2mspct(files = list(
     light = "data-test/pheno1normal.txt",

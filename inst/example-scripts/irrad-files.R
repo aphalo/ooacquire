@@ -12,7 +12,7 @@ my.verbose <- FALSE
 oldwd <- setwd(system.file("extdata/irradiance", package = "ooacquire"))
 
 # locale where files were saved
-my.locale <- readr::locale("en", decimal_mark = ",", tz = "EET")
+my.locale <- readr::locale("en", decimal_mark = ",", tz = "Europe/Helsinki")
 # my.locale <- list()
 
 ## SUMMER time
