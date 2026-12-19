@@ -18,7 +18,7 @@ Description: Functions to acquire data directly from Ocean Optics spectrometers,
 License: GPL (>= 2)
 Depends:
     R (>= 4.5.0),
-    photobiology (>= 0.14.3),
+    photobiology (>= 0.14.4),
     ggspectra (>= 0.4.1),
     lubridate (>= 1.9.5)
 Imports:
