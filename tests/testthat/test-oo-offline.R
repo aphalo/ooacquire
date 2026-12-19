@@ -66,6 +66,7 @@ test_that("SpectraSuite comma multiple", {
     light = "data-test/pheno1normal.txt",
     dark = "data-test/pheno1normaldark.txt"
   ),
+  read.f = read_oo_ssdata,
   locale = my.locale
   )
 
@@ -87,8 +88,7 @@ test_that("SpectraSuite comma multiple", {
   expect_equal(getWhatMeasured(ss.mspct[["light"]]), "File: pheno1normal.txt")
   expect_equal(getTimeUnit(ss.mspct[["light"]]),  "unknown")
   expect_gt(length(comment(ss.mspct[["light"]])), 0)
-  testthat::skip_if_not(as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")) ==
-                          1476184985L)
+ # skip_on_os(os = "linux")
   expect_equal(as.integer(getWhenMeasured(ss.mspct[["light"]])) -
                  as.integer(ymd_hms("2016-10-11 11:23:05", tz = "UTC")), 0L)
   expect_equal(as.integer(getWhenMeasured(ss.mspct[["dark"]])) -
